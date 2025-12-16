@@ -1,0 +1,45 @@
+﻿@model List<BookStore.Models.Order>
+@{
+    ViewData["Title"] = "Order History";
+    Layout = "_AdminLayout";
+}
+
+<h4 class="mb-3">📦 Orders of @ViewBag.UserName</h4>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        This user has not placed any orders yet.
+    </div>
+}
+else
+{
+    <table class="table table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Invoice</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>#@o.Id</td>
+                    <td>@o.OrderDate.ToString("dd MMM yyyy")</td>
+                    <td>PKR @o.Total</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary"
+                           asp-controller="Checkout"
+                           asp-action="Invoice"
+                           asp-route-id="@o.Id">
+                            View Invoice
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

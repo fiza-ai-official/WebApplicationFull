@@ -1,0 +1,40 @@
+﻿@model List<BookStore.Models.Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+    Layout = "_AdminLayout";
+}
+
+<h3 class="mb-4">🏷 Manage Categories</h3>
+
+<a class="btn btn-dark mb-3"
+   asp-action="Create">
+    <i class="bi bi-plus-circle"></i> Add Category
+</a>
+
+<table class="table table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th style="width:150px">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary"
+                       asp-action="Edit" asp-route-id="@c.Id">
+                        Edit
+                    </a>
+                    <a class="btn btn-sm btn-outline-danger"
+                       asp-action="Delete" asp-route-id="@c.Id"
+                       onclick="return confirm('Delete this category?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+﻿@model IEnumerable<BookStore.Models.Category>
+
+<h2>Categories</h2>
+
+<ul>
+    @foreach (var c in Model)
+    {
+        <li>
+            <a asp-controller="Books" asp-action="ByCategory" asp-route-id="@c.Id">@c.Name</a>
+        </li>
+    }
+</ul>

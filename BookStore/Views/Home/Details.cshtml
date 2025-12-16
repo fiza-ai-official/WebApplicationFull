@@ -1,0 +1,25 @@
+﻿@model BookStore.Models.Book
+@{
+    ViewBag.Title = "Book Details";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@Model.ImageUrl" class="img-fluid rounded" />
+    </div>
+
+    <div class="col-md-8">
+        <h2>@Model.Title</h2>
+        <h5 class="text-muted">By @Model.Author</h5>
+
+        <p><strong>PKR @Model.Price</strong></p>
+        <p>@Model.Description</p>
+
+        <p>ISBN: @Model.ISBN</p>
+        <p>Published: @Model.PublishedYear</p>
+
+       
+        <a href="/Home/Shop" class="btn btn-secondary">Back</a>
+
+    </div>
+</div>

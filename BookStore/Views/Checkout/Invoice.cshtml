@@ -1,0 +1,79 @@
+﻿@model BookStore.Models.Order
+@{
+    Layout = User.IsInRole("Admin")
+        ? "_AdminLayout"
+        : "_Layout";
+}
+
+<div class="invoice-box shadow-lg p-5 mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h2>INVOICE</h2>
+        <button class="btn btn-outline-secondary" onclick="window.print()">Print</button>
+    </div>
+
+    <hr />
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h6>Billed To</h6>
+            <strong>@Model.FullName</strong><br />
+            @Model.Phone<br />
+            @Model.Address
+        </div>
+
+        <div class="col-md-6 text-end">
+            <h6>BookStore</h6>
+            Lahore, Pakistan<br />
+            support@bookstore.com
+        </div>
+    </div>
+
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>Book</th>
+                <th class="text-end">Qty</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems!)
+            {
+                <tr>
+                    <td>@item.Book!.Title</td>
+                    <td class="text-end">@item.Quantity</td>
+                    <td class="text-end">PKR @item.Price</td>
+                    <td class="text-end">
+                        PKR @(item.Quantity * item.Price)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-end mt-4">
+        <p>Subtotal: <strong>PKR @Model.SubTotal</strong></p>
+        <p>Tax (18%): <strong>PKR @Model.Tax</strong></p>
+        <p>Shipping: <strong>PKR @Model.Shipping</strong></p>
+        <h4>Total: PKR @Model.Total</h4>
+    </div>
+    <div class="mt-4 p-4 rounded bg-light border">
+    <h5 class="fw-bold mb-2">
+        <i class="bi bi-cash-coin me-2 text-success"></i>
+        Payment Method
+    </h5>
+
+    <p class="mb-1">
+        <strong>Cash on Delivery</strong>
+    </p>
+
+    <p class="text-muted mb-0">
+        Please check your order carefully.  
+        Pay the full amount to the delivery rider at the time of delivery.
+    </p>
+</div>
+
+
+</div>

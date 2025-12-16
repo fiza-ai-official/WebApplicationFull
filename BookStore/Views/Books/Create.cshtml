@@ -1,0 +1,39 @@
+﻿@model BookStore.Models.Book
+
+<h2>Add New Book</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input name="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Author</label>
+        <input name="Author" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input name="Price" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Stock</label>
+        <input name="Stock" type="number" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Category</label>
+        <select name="CategoryId" class="form-control">
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+
+</form>

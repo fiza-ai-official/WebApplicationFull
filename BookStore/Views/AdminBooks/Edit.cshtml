@@ -1,0 +1,49 @@
+﻿@model BookStore.Models.Book
+@{
+    ViewData["Title"] = "Edit Book";
+    Layout = "_AdminLayout";
+}
+
+<h3 class="mb-4">✏ Edit Book</h3>
+
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Author</label>
+        <input asp-for="Author" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Category</label>
+        <select asp-for="CategoryId" class="form-select">
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.Id"
+                        selected="@(c.Id == Model.CategoryId)">
+                    @c.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Change Cover</label>
+        <input type="file" name="ImageFile" class="form-control" />
+        <small class="text-muted">Leave empty to keep existing image</small>
+    </div>
+
+    <button class="btn btn-dark">Update</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>

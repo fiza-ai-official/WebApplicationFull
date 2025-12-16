@@ -1,0 +1,127 @@
+﻿@model List<BookStore.Models.Book>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+@{
+    Layout = "_AdminLayout";
+}
+
+
+<div class="container-fluid">
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="dashboard-card shadow-sm p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Total Books</h6>
+                        <h2 class="count-up" data-value="@ViewBag.BooksCount">0</h2>
+                    </div>
+                    <i class="bi bi-book fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card shadow-sm p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Categories</h6>
+                        <h2 class="count-up" data-value="@ViewBag.CategoriesCount">0</h2>
+                    </div>
+                    <i class="bi bi-tags fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card shadow-sm p-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted">Users</h6>
+                        <h2 class="count-up" data-value="@ViewBag.UsersCount">0</h2>
+                    </div>
+                    <i class="bi bi-people fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">Sales Overview</h5>
+                <canvas id="salesChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">Books Category Breakdown</h5>
+                <canvas id="categoryChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+   @*  <!-- Recent Books Table -->
+    <div class="card shadow-sm p-3 mb-4">
+        <h5>Recent Books</h5>
+        <table class="table align-middle mt-3">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th style="width:150px">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td><img src="@b.ImageUrl" style="width:60px;height:80px;object-fit:cover" class="rounded" /></td>
+                        <td>@b.Title</td>
+                        <td>@b.Author</td>
+                        <td>PKR @b.Price</td>
+                        <td>
+                           <a class="btn btn-sm btn-outline-primary"
+                       asp-action="Edit" asp-route-id="@b.Id">
+                        Edit
+                    </a>
+
+                            <a class="btn btn-sm btn-outline-danger"
+                       asp-action="Delete" asp-route-id="@b.Id"
+                       onclick="return confirm('Delete this book?')">
+                        Delete
+                    </a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Buttons -->
+    <a class="btn btn-dark"
+       asp-controller="Books" asp-action="Create">
+        Add new book
+    </a>
+
+   <a class="btn btn-secondary ms-2"
+   asp-controller="AdminCategories"
+   asp-action="Create">
+    Add category
+</a>
+
+
+
+</div> *@
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/admin-dashboard.js"></script>
+}

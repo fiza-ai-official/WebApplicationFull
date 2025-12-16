@@ -1,0 +1,46 @@
+﻿@model List<BookStore.Models.User>
+@{
+    ViewData["Title"] = "Users";
+    Layout = "_AdminLayout";
+}
+
+<h3 class="mb-4">👥 Registered Users</h3>
+
+<table class="table table-striped shadow-sm align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Name</td>
+                <td>@u.Email</td>
+                <td>
+                    <span class="badge @(u.Role?.RoleName == "Admin" ? "bg-dark" : "bg-primary")">
+                        @u.Role?.RoleName
+                    </span>
+                </td>
+                <td>
+                    <span class="badge bg-success">Active</span>
+                </td>
+                <td>
+    <a class="btn btn-sm btn-outline-primary"
+       asp-action="Orders"
+       asp-route-id="@u.Id">
+        View Orders
+    </a>
+</td>
+
+                
+
+            </tr>
+        }
+    </tbody>
+</table>

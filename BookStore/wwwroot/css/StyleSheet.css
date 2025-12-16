@@ -1,0 +1,30 @@
+﻿body {
+}
+.sidebar {
+    width: 220px;
+    background-color: #212529;
+    color: white;
+    position: fixed;
+    height: 100vh;
+    padding: 20px;
+}
+
+    .sidebar a {
+        color: #adb5bd;
+        text-decoration: none;
+        display: block;
+        padding: 10px 0;
+    }
+
+        .sidebar a:hover {
+            color: white;
+        }
+
+.main-content {
+    margin-left: 240px;
+    padding: 20px;
+}
+
+.card {
+    border-radius: 10px;
+}

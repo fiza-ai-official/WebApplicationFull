@@ -1,0 +1,40 @@
+﻿@model BookStore.Models.Order
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg p-4 checkout-card">
+
+            <h3 class="mb-4 text-center">Billing Details</h3>
+
+            <form method="post" asp-action="Invoice">
+
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input asp-for="FullName" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Phone</label>
+                    <input asp-for="Phone" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea asp-for="Address" class="form-control"></textarea>
+                </div>
+
+               
+
+                <button class="btn btn-dark w-100 btn-lg">
+                    Generate Invoice
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>

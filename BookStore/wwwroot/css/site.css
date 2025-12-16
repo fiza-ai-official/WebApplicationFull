@@ -1,0 +1,592 @@
+/* NAVBAR ANIMATIONS ------------------------------- */
+
+/* Navbar stays classy on scroll */
+.sticky-top {
+    transition: background 0.25s ease, box-shadow 0.3s ease;
+}
+
+    .sticky-top.scrolled {
+        background: #ffffffee !important;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        backdrop-filter: blur(8px);
+    }
+
+/* Nav links hover underline animation */
+.nav-link {
+    position: relative;
+    font-weight: 500;
+    transition: color .25s ease;
+}
+
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 3px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: #0d6efd;
+        transition: width 0.25s ease;
+        border-radius: 4px;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+    .nav-link:hover {
+        color: #0d6efd !important;
+    }
+
+
+/* Logo subtle pulse every 5 seconds */
+.navbar-brand img {
+    animation: logoPulse 5s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+    0%, 90%, 100% {
+        transform: scale(1);
+    }
+
+    95% {
+        transform: scale(1.08);
+    }
+}
+
+/* Search input subtle glow on focus */
+.search-input:focus {
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.25);
+    border-color: #0d6efd;
+    transition: .25s ease;
+}
+/* ===== AUTH PAGE BACKGROUND ===== */
+.auth-bg {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e8ecf5, #f4f7ff);
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Floating circles */
+    .auth-bg::before,
+    .auth-bg::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(50px);
+        animation: floatAnim 8s infinite ease-in-out alternate;
+    }
+
+    .auth-bg::before {
+        width: 300px;
+        height: 300px;
+        background: rgba(120, 140, 255, 0.35);
+        top: -50px;
+        left: -50px;
+    }
+
+    .auth-bg::after {
+        width: 260px;
+        height: 260px;
+        background: rgba(255, 120, 150, 0.35);
+        bottom: -40px;
+        right: -40px;
+    }
+
+@keyframes floatAnim {
+    from {
+        transform: translateY(0px);
+    }
+
+    to {
+        transform: translateY(25px);
+    }
+}
+
+/* ===== GLASS CARD ===== */
+.auth-card {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    background: #f8f9fb;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.hero {
+    background: linear-gradient(180deg, #222 0%, #2f2f2f 100%);
+    padding: 72px 32px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.book-thumb {
+    height: 220px;
+    object-fit: cover;
+    background: #fff;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.btn-dark {
+    background: linear-gradient(180deg,#222,#111);
+    border: none;
+}
+
+.navbar-brand strong {
+    font-size: 1.2rem;
+}
+
+/* =========================
+   PROFESSIONAL FOOTER (FINAL)
+   ========================= */
+.footer-modern {
+    background: linear-gradient(135deg, #eef1f6, #f8f9fb);
+    padding: 60px 0 35px 0;
+    border-top: 1px solid #d7d8dc;
+}
+
+    .footer-modern h4 {
+        color: #111827;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .footer-modern p {
+        color: #4b5563;
+        font-size: 15px;
+    }
+
+/* Footer links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 8px;
+    }
+
+    .footer-links a {
+        text-decoration: none;
+        color: #374151;
+        transition: color .25s ease, padding-left .25s ease;
+    }
+
+        .footer-links a:hover {
+            color: #0d6efd;
+            padding-left: 4px;
+        }
+
+/* Social icons */
+.social-icon {
+    font-size: 22px;
+    margin-right: 16px;
+    color: #374151;
+    transition: color .25s ease, transform .25s ease;
+}
+
+    .social-icon:hover {
+        color: #0d6efd;
+        transform: translateY(-4px);
+    }
+
+/* Contact icons */
+.footer-modern i {
+    color: #0d6efd;
+}
+
+/* Bottom text */
+.footer-bottom {
+    border-top: 1px solid #d1d5db;
+    margin-top: 35px;
+    padding-top: 18px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* Apple-style minimal polish */
+body {
+    background: #f6f6f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: #222;
+}
+
+.card, .table, .nav {
+    border-radius: 12px;
+}
+
+/* Hero */
+.apple-hero {
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0f1724, #16213e);
+    color: #fff;
+}
+
+/* Buttons */
+.btn-dark {
+    background: linear-gradient(180deg, #111 0%, #222 100%);
+    border: none;
+    border-radius: 10px;
+}
+
+/* Product card hover */
+.book-card {
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    }
+
+
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+
+
+   
+
+
+input.form-control, select.form-control {
+    border-radius: 8px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.sidebar {
+    width: 230px;
+    background-color: #343a40;
+    color: white;
+    height: 100vh;
+    position: fixed;
+    padding: 20px;
+}
+.hero-banner {
+    height: 300px;
+    background: linear-gradient(45deg, #007bff, #6610f2);
+}
+
+.apple-hero {
+    background: linear-gradient(135deg, #111, #333);
+    border-radius: 18px;
+}
+
+.book-card {
+    transition: transform .2s ease;
+}
+
+    .book-card:hover {
+        transform: scale(1.03);
+    }
+
+/*html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}*/
+
+/* Body Fade */
+.fade-body {
+    animation: fadeInBody .7s ease;
+}
+
+@keyframes fadeInBody {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Navbar Animation */
+.navbar-animate {
+    animation: slideDownNav .6s ease-out;
+}
+
+@keyframes slideDownNav {
+    from {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Element animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.slide-down {
+    animation: slideDown 1s ease forwards;
+    opacity: 0;
+}
+
+.slide-left {
+    animation: slideLeft 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Footer */
+/*.footer-modern {
+    background: linear-gradient(to top, #f1f3f8, #ffffff);
+    border-top: 1px solid #e5e7eb;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 8px;
+    }
+
+    .footer-links a {
+        text-decoration: none;
+        color: #333;
+    }
+
+        .footer-links a:hover {
+            color: #0d6efd;
+        }
+
+.social-icon {
+    font-size: 22px;
+    margin-right: 12px;
+    color: #333;
+    text-decoration: none;
+}
+
+    .social-icon:hover {
+        color: #0d6efd;
+    }*/
+
+
+/*////////*/
+/* FOOTER PROFESSIONAL --------------------------------- */
+/*.footer-modern {
+    background: linear-gradient(to right, #eef1f6, #f8f9fb);
+    border-top: 1px solid #e5e7eb;
+    padding-top: 50px;
+    padding-bottom: 30px;
+}
+
+.footer-modern h4,
+.footer-modern h5 {
+    color: #0f172a;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}*/
+
+/*.footer-modern p,
+.footer-modern li a {
+    color: #4b5563;
+}
+
+.footer-links li a {
+    transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+    .footer-links li a:hover {
+        color: #0d6efd;
+        padding-left: 4px;
+    }
+*/
+/* Social icons */
+/*.social-icon {
+    font-size: 22px;
+    margin-right: 14px;
+    text-decoration: none;
+    color: #334155;
+    transition: color .25s ease, transform .3s ease;
+}
+
+    .social-icon:hover {
+        color: #0d6efd;
+        transform: translateY(-4px);
+    }*/
+
+/* Contact items icons */
+/*.footer-modern i {
+    color: #0d6efd;
+}*/
+
+/* Lower border line */
+/*.footer-modern hr {
+    border-color: #d1d5db;
+}*/
+
+/* Footer bottom text */
+/*.footer-modern p.small {
+    color: #6b7280;
+}*/
+.dashboard-card {
+    background: #fff;
+    border-radius: 14px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+.table img {
+    border-radius: 8px;
+}
+
+/* Table hover effect */
+.table tbody tr:hover {
+    background: #f7f9fc;
+    transition: .2s ease;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+.form-control[readonly] {
+    background-color: #f8f9fb;
+}
+
+
+.checkout-card {
+    border-radius: 16px;
+    animation: slideUp .6s ease;
+}
+
+.invoice-box {
+    background: #fff;
+    border-radius: 18px;
+    animation: fadeIn .7s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media print {
+    nav, footer, button {
+        display: none !important;
+    }
+}

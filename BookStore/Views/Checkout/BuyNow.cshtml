@@ -1,0 +1,24 @@
+﻿@model BookStore.Models.Book
+@{
+    ViewBag.Title = "Buy Now";
+}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm">
+            <h3 class="fw-bold">@Model.Title</h3>
+            <p class="text-muted">@Model.Author</p>
+
+            <div class="d-flex align-items-center gap-4">
+                <img src="@Model.ImageUrl" style="width:120px" class="rounded" />
+                <div>
+                    <div class="mb-2">Price: <strong>PKR @String.Format("{0:N0}", Model.Price)</strong></div>
+                    <form method="post" asp-action="PlaceOrder">
+                        <input type="hidden" name="bookId" value="@Model.Id" />
+                        <button class="btn btn-dark">Confirm Purchase</button>
+                        <a href="/Books/Details/@Model.Id" class="btn btn-outline-secondary ms-2">Back</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

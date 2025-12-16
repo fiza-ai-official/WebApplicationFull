@@ -1,0 +1,20 @@
+﻿@model BookStore.Models.Category
+@{
+    ViewData["Title"] = "Edit Category";
+    Layout = "_AdminLayout";
+}
+
+<h3 class="mb-4">✏ Edit Category</h3>
+
+<form method="post" class="card p-4 shadow-sm">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Category Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <button class="btn btn-dark">Update</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+</form>

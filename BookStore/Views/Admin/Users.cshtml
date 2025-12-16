@@ -1,0 +1,29 @@
+﻿@model List<BookStore.Models.User>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<h3 class="mb-4">Latest Registered Users</h3>
+
+<div class="card shadow-sm p-3">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>User Name</th>
+                <th>Email</th>
+                <th>Joined</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Name</td>
+                    <td>@u.Email</td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,58 @@
+﻿@model List<BookStore.Models.Book>
+@{
+    ViewData["Title"] = "Home";
+}
+<div class="hero rounded shadow-sm mb-5 p-5 text-center text-white"
+     style="
+        position: relative;
+        background: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=80')
+                    center/cover no-repeat;
+        height: 350px;
+        border-radius: 15px;
+     ">
+
+    <!-- Soft dark overlay -->
+    <div style="
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        border-radius: 15px;
+    ">
+    </div>
+
+    <!-- Content -->
+    <div style="position: relative; z-index: 5; margin-top: 40px;">
+        <h1 class="display-4 fw-bold">Find Your Next Great Book</h1>
+        <p class="lead mb-4">
+            Curated categories, recommendations, and beautiful reading lists.
+        </p>
+
+        <a href="@Url.Action("Index", "Books")"
+           class="btn btn-lg btn-light px-5 py-2 fw-bold shadow-sm"
+           style="border-radius: 50px;">
+            Browse Books
+        </a>
+    </div>
+</div>
+
+
+
+<h3 class="mb-4">Featured Books</h3>
+<div class="row g-4">
+    @foreach (var book in Model.Take(8))
+    {
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <img src="@book.ImageUrl" class="card-img-top book-thumb" alt="@book.Title" />
+                <div class="card-body">
+                    <h5 class="card-title">@book.Title</h5>
+                    <p class="text-muted small">@book.Author</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Details", "Books", new { id = book.Id })">View</a>
+                        <span class="fs-6 fw-bold">PKR @book.Price</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

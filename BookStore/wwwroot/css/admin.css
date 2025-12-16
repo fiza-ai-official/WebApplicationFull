@@ -1,0 +1,41 @@
+﻿.admin-body {
+    background: #f4f6fb;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: #111827;
+    color: white;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    padding-top: 20px;
+}
+
+    .sidebar h4 {
+        color: #fff;
+        letter-spacing: .5px;
+    }
+
+    .sidebar .nav-link {
+        color: #cbd5e1;
+        padding: 12px 20px;
+        font-size: 15px;
+        transition: .2s ease;
+    }
+
+        .sidebar .nav-link:hover {
+            background: #1e293b;
+            color: #fff;
+            padding-left: 26px;
+        }
+
+/* Main content */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+}
